@@ -14,7 +14,6 @@ import os
 import dbus
 import dbus.service
 from dbus.mainloop.glib import DBusGMainLoop
-from typing import List
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +27,7 @@ def signal_handler(sig, frame):
 
 
 class PlayerManager:
-    def __init__(self, selected_player=None, excluded_player=[]):
+    def __init__(self, selected_player=None, excluded_player=None):
         self.manager = Playerctl.PlayerManager()
         self.loop = GLib.MainLoop()
         self.manager.connect(
@@ -87,7 +86,7 @@ class PlayerManager:
         self.manager.manage_player(player)
         self.on_metadata_changed(player, player.props.metadata)
 
-    def get_players(self) -> List[Player]:
+    def get_players(self) -> list[Player]:
         return self.manager.props.players
 
     def write_output(self, text, player):
@@ -142,7 +141,7 @@ class PlayerManager:
         logger.debug(f"Metadata changed for player {player.props.player_name}")
         player_name = player.props.player_name
         artist = player.get_artist()
-        if artist == "unknown artist":
+        if artist == "unknown artist" and "xesam:albumArtist" in metadata.keys():
             artist = metadata["xesam:albumArtist"][0]
         artist = artist and artist.replace("&", "&amp;")
         title = player.get_title()
