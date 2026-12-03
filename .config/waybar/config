@@ -7,7 +7,8 @@
   "modules-left": [
     "sway/workspaces",
     "sway/mode",
-    "custom/mediaplayer"
+    "custom/sendspin"
+    // "custom/mediaplayer"
     // Custom module docs <https://github.com/Alexays/Waybar/wiki/Module:-Custom:-Simple>
     // "custom/foo",
   ],
@@ -42,6 +43,17 @@
   },
   "custom/foo": {
     "exec": "$HOME/.config/waybar/modules/foo.js"
+  },
+  "custom/sendspin": {
+    "exec": "/usr/bin/bash $HOME/.config/waybar/modules/sendspin.sh",
+    "exec-if": "pgrep sendspin",
+    "interval": 5,
+    "max-length": 60,
+    "format": "{}",
+    "escape": true,
+    "on-scroll-down": "/usr/bin/bash $HOME/.config/waybar/modules/sendspin.sh vol-down",
+    "on-scroll-up": "/usr/bin/bash $HOME/.config/waybar/modules/sendspin.sh vol-up",
+    "on-click": "/usr/bin/bash $HOME/.config/waybar/modules/sendspin.sh toggle",
   },
   "custom/mediaplayer": {
     "exec": "/usr/bin/python3 $HOME/.config/waybar/modules/mediaplayer.py --player mpd",

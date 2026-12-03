@@ -57,6 +57,7 @@
 #battery,
 #cpu,
 #custom-mediaplayer,
+#custom-sendspin,
 #memory,
 #mode,
 #pulseaudio,
@@ -70,6 +71,7 @@
 #battery:hover,
 #cpu:hover,
 #custom-mediaplayer:hover,
+#custom-sendspin:hover,
 #memory:hover,
 #mode:hover,
 #pulseaudio:hover,
@@ -145,7 +147,8 @@
   color: orange;
 }
 
-#custom-mediaplayer {
+#custom-mediaplayer,
+#custom-sendspin {
   color: rgb(102, 220, 105);
 }
 

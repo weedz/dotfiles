@@ -6,9 +6,6 @@ set $term footclient
 # Start "foot server"
 exec foot --server
 
-# Music player+
-set $music_player mpd
-
 ### Key bindings
 #
 # Basics:
@@ -149,9 +146,9 @@ exec mako --layer=overlay
 exec gammastep -l 58.924225:13.468643 -t 6500:3000
 
 # Media keys
-bindsym XF86AudioPlay exec playerctl play-pause --player=$music_player
-bindsym XF86AudioNext exec playerctl next --player=$music_player
-bindsym XF86AudioPrev exec playerctl previous --player=$music_player
+bindsym XF86AudioPlay exec /usr/bin/bash $HOME/.config/waybar/modules/sendspin.sh toggle
+bindsym XF86AudioNext exec /usr/bin/bash $HOME/.config/waybar/modules/sendspin.sh next
+bindsym XF86AudioPrev exec /usr/bin/bash $HOME/.config/waybar/modules/sendspin.sh prev
 
 set $menu "rofi -show combi -theme simple-tokyonight -icon-theme Papirus -show-icons"
 #set $menu "rofi -show combi -combi-modi window:~/.config/rofi/scripts/wayland_windows.sh,drun -theme simple-tokyonight -icon-theme Papirus -show-icons"
